@@ -10,7 +10,7 @@ export function AnalyticsNotice({ notice }: { notice: ReturnType<typeof useAnaly
     >
       <h2 id="analytics-title">Cookie для статистики</h2>
       <p id="analytics-description">
-        Используя сайт, вы соглашаетесь с использованием cookie Google Analytics.{' '}
+        Сайт использует Яндекс Метрику для анонимной статистики посещений.{' '}
         <a href="/legal/privacy.html" target="_blank" rel="noreferrer">
           Подробнее
         </a>

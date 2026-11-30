@@ -3,15 +3,18 @@ import { useRef } from 'react';
 import { Download, Upload } from 'lucide-react';
 import { useBackupImport } from '../hooks/useBackupImport';
 import { formatPercent, type Offer } from '../../offers/model/offers';
+import type { AnalyticsController } from '../../analytics/services/yandex-metrika';
 
 export function DataTransfer({
   offers,
   onImport,
   onClose,
+  analyticsController,
 }: {
   offers: readonly Offer[];
   onImport: (offers: Offer[]) => boolean;
   onClose: () => void;
+  analyticsController: AnalyticsController;
 }) {
   const input = useRef<HTMLInputElement>(null);
   const { incoming, filename, busy, error, setError, read } = useBackupImport();
@@ -20,7 +23,7 @@ export function DataTransfer({
     <div className="backup-content">
       <section className="backup-section" aria-labelledby="export-title">
         <h3 id="export-title">Экспорт</h3>
-        <p>Все ваши предложения в одном JSON-файле — для резервной копии или другого устройства.</p>
+        <p>Все ваши предложения в одном JSON‑файле — для резервной копии или другого устройства.</p>
         <button
           className="button secondary full-width"
           disabled={offers.length === 0}
@@ -28,6 +31,7 @@ export function DataTransfer({
             setError('');
             try {
               downloadOffersBackup(offers);
+              analyticsController.reachGoal('export_records');
             } catch {
               setError('Не удалось скачать файл. Попробуйте ещё раз.');
             }
@@ -48,7 +52,7 @@ export function DataTransfer({
           accept=".json,application/json"
           className="sr-only"
           tabIndex={-1}
-          aria-label="JSON-файл с кэшбеком"
+          aria-label="JSON‑файл с кэшбеком"
           onChange={(event) => {
             const file = event.target.files?.[0];
             event.target.value = '';
@@ -98,8 +102,10 @@ export function DataTransfer({
           <button
             className="button primary"
             onClick={() => {
-              if (onImport(incoming)) onClose();
-              else
+              if (onImport(incoming)) {
+                analyticsController.reachGoal('import_records');
+                onClose();
+              } else
                 setError(
                   'Не удалось сохранить импорт. Данные не изменены. Проверьте локальное хранилище и повторите.',
                 );

@@ -1,5 +1,5 @@
 // Explicit, opt-in download. The application never contacts these sources at runtime.
-import { mkdir, readFile, writeFile, readdir, unlink } from 'node:fs/promises';
+import { mkdir, readdir, readFile, unlink, writeFile } from 'node:fs/promises';
 import { createHash } from 'node:crypto';
 import { JSDOM } from 'jsdom';
 import sharp from 'sharp';

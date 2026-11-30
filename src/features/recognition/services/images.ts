@@ -8,7 +8,7 @@ const abortError = () => new DOMException('Операция отменена', '
 export function validateImage(file: File): void {
   if (!file.size) throw new Error('Файл пуст. Выберите другое изображение.');
   if (file.size > MAX_FILE_SIZE)
-    throw new Error('Изображение слишком большое. Максимальный размер — 25 МБ.');
+    throw new Error('Изображение слишком большое. Максимальный размер — 25 МБ.');
   if (
     !/\.(png|jpe?g|webp|heic|heif)$/i.test(file.name) &&
     !/^image\/(png|jpeg|webp|hei[cf])$/.test(file.type)

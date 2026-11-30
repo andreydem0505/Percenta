@@ -1,7 +1,7 @@
 import { bankAppTarget } from '../services/app-links';
 import { ArrowUpRight, Globe2 } from 'lucide-react';
 import { BankLogo } from './BankLogo';
-import { getBankApp, mobilePlatform, type BankApp } from '../model/bank-apps';
+import { type BankApp, getBankApp, mobilePlatform } from '../model/bank-apps';
 import { bankColors } from '../model/bank-colors';
 import type { CSSProperties } from 'react';
 

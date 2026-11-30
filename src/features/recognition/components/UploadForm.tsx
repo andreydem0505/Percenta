@@ -1,5 +1,5 @@
 import { BankInput } from '../../banks/components/BankInput';
-import { useId, useRef, type FormEvent } from 'react';
+import { type FormEvent, useId, useRef } from 'react';
 import {
   AlertCircle,
   ArrowRight,
@@ -16,9 +16,10 @@ import {
 } from 'lucide-react';
 import { ACCEPT_IMAGES } from '../services/images';
 import { useScreenshotImport } from '../hooks/useScreenshotImport';
-import { parsePercent, type OfferInput } from '../../offers/model/offers';
+import { type OfferInput, parsePercent } from '../../offers/model/offers';
 import { createId } from '../../../shared/lib/id';
 import { ClearableInput } from '../../../shared/ui/ClearableInput';
+import type { AnalyticsController } from '../../analytics/services/yandex-metrika';
 
 export function UploadForm({
   banks,
@@ -26,14 +27,18 @@ export function UploadForm({
   onSave,
   onClose,
   onManual,
+  analyticsController,
 }: {
   banks: string[];
   initialFile?: File;
   onSave: (values: OfferInput[]) => boolean;
   onClose: () => void;
   onManual: () => void;
+  analyticsController?: AnalyticsController;
 }) {
-  const model = useScreenshotImport(undefined, initialFile);
+  const model = useScreenshotImport(undefined, initialFile, () =>
+    analyticsController?.reachGoal('screenshot_upload'),
+  );
   const {
     bank,
     setBank,
@@ -74,7 +79,7 @@ export function UploadForm({
       ) ||
       !bank.trim()
     ) {
-      setError('Заполните категорию (до 120 символов) и процент от 0 до 100 в каждой строке.');
+      setError('Заполните категорию (до 120 символов) и процент от 0 до 100 в каждой строке.');
       return;
     }
     if (onSave(values as OfferInput[])) onClose();
@@ -142,7 +147,7 @@ export function UploadForm({
           </span>
           <strong>Выберите скриншот</strong>
           <span>или перетащите его сюда</span>
-          <small>PNG, JPEG, WebP, HEIC · до 25 МБ</small>
+          <small>PNG, JPEG, WebP, HEIC · до 25 МБ</small>
         </button>
       )}
       {preview && (
@@ -266,7 +271,7 @@ export function UploadForm({
       )}
       <div className="privacy-note">
         <ShieldCheck size={16} />
-        <span>Скриншот остаётся на вашем устройстве</span>
+        <span>Скриншот остаётся на вашем устройстве</span>
       </div>
       {!busy && (
         <footer className="modal-actions upload-actions">

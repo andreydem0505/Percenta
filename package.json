@@ -15,11 +15,11 @@
     "test:fixtures": "node scripts/ocr/generate-fixtures.mjs",
     "pretest:ocr": "npm run assets:prepare",
     "test:ocr": "node scripts/ocr/check.mjs",
-    "format": "prettier --write src scripts tests public/legal/*.html public/legal/style.css public/404.html vite.config.ts index.html package.json tsconfig.json README.md AGENTS.md",
+    "format": "prettier --write src scripts tests public/legal/*.html public/legal/style.css public/guides/style.css public/page-header.css public/404.html vite.config.ts index.html package.json tsconfig.json README.md AGENTS.md",
     "banks:sync": "node scripts/banks/sync-catalog.mjs",
     "banks:apps:sync": "node scripts/banks/sync-apps.mjs",
     "banks:colors": "node scripts/banks/generate-colors.mjs",
-    "format:check": "prettier --check src scripts tests public/legal/*.html public/legal/style.css public/404.html vite.config.ts index.html package.json tsconfig.json README.md AGENTS.md",
+    "format:check": "prettier --check src scripts tests public/legal/*.html public/legal/style.css public/guides/style.css public/page-header.css public/404.html vite.config.ts index.html package.json tsconfig.json README.md AGENTS.md",
     "typecheck": "tsc --noEmit",
     "legal:prepare": "node scripts/legal/prepare.mjs",
     "vendor:prepare": "node scripts/vendor/prepare.mjs",
@@ -28,8 +28,6 @@
     "icons:render": "node scripts/icons/render.mjs"
   },
   "dependencies": {
-    "@firebase/analytics": "0.10.25",
-    "@firebase/app": "0.16.2",
     "heic-to": "1.6.6",
     "lucide-react": "^0.468.0",
     "react": "^19.2.0",

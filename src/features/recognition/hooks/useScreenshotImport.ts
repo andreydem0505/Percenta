@@ -1,5 +1,5 @@
 import { useCallback, useEffect, useRef, useState } from 'react';
-import { prepareImage, loadImage } from '../services/images';
+import { loadImage, prepareImage } from '../services/images';
 import type { OcrDraft } from '../model/parse-ocr';
 import { createId } from '../../../shared/lib/id';
 
@@ -25,6 +25,7 @@ const browserServices: ScreenshotServices = {
 export function useScreenshotImport(
   services: ScreenshotServices = browserServices,
   initialFile?: File,
+  onFileLoaded?: () => void,
 ) {
   const [bank, setBank] = useState('');
   const [image, setImage] = useState<Blob | null>(null);
@@ -82,6 +83,7 @@ export function useScreenshotImport(
         setImage(blob);
         setFilename(file.name);
         setPhase('choose');
+        onFileLoaded?.();
       } catch (error) {
         if (operation.current !== controller) return;
         if (controller.signal.aborted) {

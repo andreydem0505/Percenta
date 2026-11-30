@@ -1,4 +1,4 @@
-import { useRef, useState, type DragEvent } from 'react';
+import { type DragEvent, useRef, useState } from 'react';
 import { BrandMark } from '../../../shared/ui/BrandMark';
 
 export function EmptyOffers({ onScreenshotDrop }: { onScreenshotDrop: (file: File) => void }) {

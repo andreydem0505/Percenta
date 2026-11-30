@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { parseOcr, type OcrLine, type OcrWord } from './parse-ocr';
+import { type OcrLine, type OcrWord, parseOcr } from './parse-ocr';
 
 const word = (
   text: string,
@@ -25,7 +25,7 @@ describe('распознавание структуры категорий', () 
       bbox: { x0: 60, x1: 160, y0: top - 35, y1: top + 65 },
     });
     const values = parseOcr([
-      line(word('Кешбэк', 60, 100), word('по', 150, 100), word('категориям', 190, 100)),
+      line(word('Кэшбек', 60, 100), word('по', 150, 100), word('категориям', 190, 100)),
       line(
         icon('©', 200),
         word('Яндекс', 205, 200),
@@ -33,7 +33,7 @@ describe('распознавание структуры категорий', () 
         word('@3%', 950, 200),
       ),
       line(
-        word('Кешбэк', 60, 300),
+        word('Кэшбек', 60, 300),
         word('при', 150, 300),
         word('оплате', 200, 300),
         word('онлайн', 290, 300),
@@ -50,7 +50,7 @@ describe('распознавание структуры категорий', () 
         word('3%', 950, 690),
       ),
       line(
-        word('Кешбэк', 60, 810),
+        word('Кэшбек', 60, 810),
         word('в', 150, 810),
         word('Яндекс', 180, 810),
         word('Такси', 270, 810),

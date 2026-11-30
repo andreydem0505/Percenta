@@ -1,8 +1,8 @@
 import {
   androidBankAppHref,
-  iosBankAppLinks,
   type BankApp,
   type BankAppLink,
+  iosBankAppLinks,
   type MobilePlatform,
 } from '../model/bank-apps';
 

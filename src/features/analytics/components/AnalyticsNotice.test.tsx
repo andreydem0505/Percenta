@@ -5,7 +5,11 @@ import { useAnalyticsNotice } from '../hooks/useAnalyticsNotice';
 import { AnalyticsNotice } from './AnalyticsNotice';
 
 it('shows a nonblocking notice with one dismissal button and a privacy link', async () => {
-  const controller = { available: true, setEnabled: vi.fn(async () => {}) };
+  const controller = {
+    available: true,
+    setEnabled: vi.fn(async () => {}),
+    reachGoal: vi.fn(),
+  };
   function Page() {
     const notice = useAnalyticsNotice(controller);
     return <AnalyticsNotice notice={notice} />;

@@ -3,7 +3,7 @@ import type { Offer } from '../../offers/model/offers';
 
 export function readBackupFile(file: File, signal: AbortSignal): Promise<string> {
   if (file.size > MAX_BACKUP_BYTES)
-    return Promise.reject(new Error('Файл слишком большой. Максимальный размер — 5 МБ.'));
+    return Promise.reject(new Error('Файл слишком большой. Максимальный размер — 5 МБ.'));
   return new Promise((resolve, reject) => {
     const reader = new FileReader();
     const cleanup = () => signal.removeEventListener('abort', cancel);

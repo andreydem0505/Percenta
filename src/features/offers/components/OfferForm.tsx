@@ -1,7 +1,7 @@
 import { BankInput } from '../../banks/components/BankInput';
-import { useId, useState, type FormEvent } from 'react';
+import { type FormEvent, useId, useState } from 'react';
 import { ArrowRight, Info, Trash2 } from 'lucide-react';
-import { parsePercent, type Offer, type OfferInput } from '../model/offers';
+import { type Offer, type OfferInput, parsePercent } from '../model/offers';
 import { ClearableInput } from '../../../shared/ui/ClearableInput';
 
 export function OfferForm({
@@ -26,7 +26,7 @@ export function OfferForm({
     event.preventDefault();
     const value = parsePercent(percent);
     if (!category.trim() || !bank.trim() || value === null) {
-      setError('Укажите категорию, банк и процент от 0 до 100.');
+      setError('Укажите категорию, банк и процент от 0 до 100.');
       return;
     }
     if (onSave({ category, bank, percent: value }, offer?.id)) onClose();

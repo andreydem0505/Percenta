@@ -1,4 +1,5 @@
 import type { Plugin } from 'vite';
+import { guideHtml, GUIDE_PATH, GUIDE_TEMPLATE } from './guide';
 
 export const DEFAULT_SITE_URL = 'https://percenta.ru';
 
@@ -10,7 +11,7 @@ export function applicationSchema(origin: string) {
     url: `${origin}/`,
     name: 'Percenta',
     description:
-      'Бесплатное приложение для учёта категорий кэшбэка банков и сравнения предложений по вашим картам. Добавление из скриншота или вручную, поиск и перенос записей.',
+      'Бесплатное приложение для учёта категорий кэшбека банков и сравнения предложений по вашим картам. Добавление из скриншота или вручную, поиск и перенос записей.',
     applicationCategory: 'FinanceApplication',
     operatingSystem: 'Web',
     inLanguage: 'ru',
@@ -18,7 +19,7 @@ export function applicationSchema(origin: string) {
     browserRequirements: 'Требуются JavaScript, WebAssembly и localStorage',
     image: `${origin}/social-card.png`,
     featureList: [
-      'Учёт категорий кэшбэка разных банков',
+      'Учёт категорий кэшбека разных банков',
       'Сравнение сохранённых предложений по картам',
       'Распознавание категорий и процентов со скриншота банка',
       'Ручное добавление и поиск по категории и банку',
@@ -39,6 +40,7 @@ export function siteSchema(origin: string) {
         '@id': `${origin}/#website`,
         url: `${origin}/`,
         name: 'Percenta',
+        description: 'Учёт категорий кэшбека разных банков и сравнение сохранённых предложений.',
         inLanguage: 'ru',
         mainEntity: { '@id': application['@id'] },
       },
@@ -77,7 +79,7 @@ export function searchAssets(origin: string) {
       `Sitemap: ${origin}/sitemap.xml`,
       '',
     ].join('\n'),
-    'sitemap.xml': `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9"><url><loc>${home}</loc></url></urlset>\n`,
+    'sitemap.xml': `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9"><url><loc>${home}</loc></url><url><loc>${origin}${GUIDE_PATH}</loc></url></urlset>\n`,
   };
 }
 
@@ -109,9 +111,16 @@ export function seoPlugin(value?: string): Plugin {
       for (const [fileName, source] of Object.entries(searchAssets(origin))) {
         this.emitFile({ type: 'asset', fileName, source });
       }
+      this.emitFile({ type: 'asset', fileName: GUIDE_PATH.slice(1), source: guideHtml(origin) });
     },
     configureServer(server) {
+      server.watcher.add(GUIDE_TEMPLATE);
       server.middlewares.use((request, response, next) => {
+        if (request.url?.split('?')[0] === GUIDE_PATH) {
+          response.setHeader('Content-Type', 'text/html; charset=utf-8');
+          response.end(guideHtml(origin));
+          return;
+        }
         const assets = searchAssets(origin);
         const asset = request.url?.split('?')[0].slice(1);
         if (!asset || !(asset in assets)) return next();

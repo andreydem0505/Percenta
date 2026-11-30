@@ -9,7 +9,7 @@ export function HelpContent() {
         <section>
           <h3>Добавьте свои банки</h3>
           <p>
-            Загрузите скриншот из банка с категориями кэшбека и процентами. Проверьте результат или
+            Загрузите скриншот из банка с категориями кэшбека и процентами. Проверьте результат или
             добавьте предложения вручную.
           </p>
         </section>
@@ -38,6 +38,9 @@ export function HelpContent() {
         Условия кэшбека проверяйте в банке.
         <br />
         <span className="help-links">
+          <a href="/guides/compare-cashback.html" target="_blank" rel="noreferrer">
+            Подробная инструкция
+          </a>
           <a href="/legal/privacy.html" target="_blank" rel="noreferrer">
             Приватность
           </a>

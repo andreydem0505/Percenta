@@ -1,7 +1,7 @@
 import { rememberIosBankAppLink } from '../services/app-links';
 import { useEffect } from 'react';
 import { X } from 'lucide-react';
-import { iosBankAppLinks, mobilePlatform, type BankApp } from '../model/bank-apps';
+import { type BankApp, iosBankAppLinks, mobilePlatform } from '../model/bank-apps';
 
 export function BankAppNotice({ app, onClose }: { app: BankApp; onClose: () => void }) {
   const android =

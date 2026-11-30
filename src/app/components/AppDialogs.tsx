@@ -5,6 +5,7 @@ import { UploadForm } from '../../features/recognition/components/UploadForm';
 import { DataTransfer } from '../../features/backup/components/DataTransfer';
 import type { Offer, OfferInput } from '../../features/offers/model/offers';
 import { HelpContent } from './HelpContent';
+import type { AnalyticsController } from '../../features/analytics/services/yandex-metrika';
 
 export type AppDialog =
   | { type: 'manual'; offer?: Offer }
@@ -25,9 +26,18 @@ interface AppDialogsProps {
   actions: DialogActions;
   onClose: () => void;
   onManual: () => void;
+  analyticsController: AnalyticsController;
 }
 
-export function AppDialogs({ dialog, offers, banks, actions, onClose, onManual }: AppDialogsProps) {
+export function AppDialogs({
+  dialog,
+  offers,
+  banks,
+  actions,
+  onClose,
+  onManual,
+  analyticsController,
+}: AppDialogsProps) {
   if (!dialog) return null;
   switch (dialog.type) {
     case 'manual':
@@ -41,7 +51,11 @@ export function AppDialogs({ dialog, offers, banks, actions, onClose, onManual }
             key={dialog.offer?.id ?? 'new'}
             offer={dialog.offer}
             banks={banks}
-            onSave={(value, id) => actions.save([value], id)}
+            onSave={(value, id) => {
+              const saved = actions.save([value], id);
+              if (saved && !dialog.offer) analyticsController.reachGoal('manual_category_add');
+              return saved;
+            }}
             onRemove={actions.remove}
             onClose={onClose}
           />
@@ -61,6 +75,7 @@ export function AppDialogs({ dialog, offers, banks, actions, onClose, onManual }
             onSave={actions.save}
             onClose={onClose}
             onManual={onManual}
+            analyticsController={analyticsController}
           />
         </Modal>
       );
@@ -71,14 +86,19 @@ export function AppDialogs({ dialog, offers, banks, actions, onClose, onManual }
           subtitle="Переносите свой кэшбек между устройствами."
           onClose={onClose}
         >
-          <DataTransfer offers={offers} onClose={onClose} onImport={actions.importOffers} />
+          <DataTransfer
+            offers={offers}
+            onClose={onClose}
+            onImport={actions.importOffers}
+            analyticsController={analyticsController}
+          />
         </Modal>
       );
     case 'clear':
       return (
         <Modal
           title="Очистить все записи?"
-          subtitle="Все категории и банки будут удалены с этого устройства. Восстановить их можно только из ранее сохранённого JSON-файла."
+          subtitle="Все категории и банки будут удалены с этого устройства. Восстановить их можно только из ранее сохранённого JSON‑файла."
           onClose={onClose}
         >
           <div className="modal-actions">

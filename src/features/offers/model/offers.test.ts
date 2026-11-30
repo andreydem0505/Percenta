@@ -1,11 +1,11 @@
 import { describe, expect, it } from 'vitest';
 import {
   matchesOfferSearch,
-  sortOffers,
   normalize,
-  parsePercent,
-  upsertOffers,
   type Offer,
+  parsePercent,
+  sortOffers,
+  upsertOffers,
 } from './offers';
 import { loadOffers, saveOffers, STORAGE_KEY } from '../data/local-offer-repository';
 

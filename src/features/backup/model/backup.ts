@@ -2,9 +2,9 @@ import { createId } from '../../../shared/lib/id';
 import {
   clean,
   normalize,
-  validInput,
   type Offer,
   type StoredOffers,
+  validInput,
 } from '../../offers/model/offers';
 
 export const MAX_BACKUP_BYTES = 5 * 1024 * 1024;
@@ -51,7 +51,7 @@ export function parseOffersBackup(text: string): Offer[] {
       percent: entry.percent,
     };
     if (!validInput(offer)) {
-      throw new Error(`Предложение ${index + 1}: проверьте названия и процент от 0 до 100.`);
+      throw new Error(`Предложение ${index + 1}: проверьте названия и процент от 0 до 100.`);
     }
     if (ids.has(offer.id)) {
       throw new Error(

@@ -1,5 +1,5 @@
 import { useMemo, useState } from 'react';
-import { AppDialogs, type AppDialog } from './components/AppDialogs';
+import { type AppDialog, AppDialogs } from './components/AppDialogs';
 import { AppHeader } from './components/AppHeader';
 import { StorageNotice, Toast } from './components/Feedback';
 import { useToast } from './hooks/useToast';
@@ -16,9 +16,9 @@ import { useMobileVersion } from '../shared/hooks/use-mobile-version';
 import { useAnalyticsNotice } from '../features/analytics/hooks/useAnalyticsNotice';
 import { AnalyticsNotice } from '../features/analytics/components/AnalyticsNotice';
 import {
-  browserAnalytics,
   type AnalyticsController,
-} from '../features/analytics/services/firebase-analytics';
+  browserAnalytics,
+} from '../features/analytics/services/yandex-metrika';
 
 const browserRepository = createLocalOfferRepository();
 
@@ -46,7 +46,10 @@ export default function App({
       <AppHeader
         onHome={() => filters.setSearch('')}
         onData={() => setDialog({ type: 'data' })}
-        onHelp={() => setDialog({ type: 'help' })}
+        onHelp={() => {
+          analyticsController.reachGoal('compare_cashback_help_click');
+          setDialog({ type: 'help' });
+        }}
       />
       <main className="page">
         <OffersHeader
@@ -78,6 +81,7 @@ export default function App({
         dialog={dialog}
         offers={model.offers}
         banks={banks}
+        analyticsController={analyticsController}
         actions={{
           ...model,
           importOffers: (incoming) => {

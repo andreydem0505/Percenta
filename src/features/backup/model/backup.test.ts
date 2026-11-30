@@ -53,7 +53,7 @@ describe('резервная копия кэшбека', () => {
       parseOffersBackup(
         '{"version":1,"offers":[{"id":"a","category":"Кафе","bank":"Банк","percent":1e309}]}',
       ),
-    ).toThrow('от 0 до 100');
+    ).toThrow('от 0 до 100');
     expect(
       parseOffersBackup(
         serializeOffersBackup([

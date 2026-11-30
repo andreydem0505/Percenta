@@ -30,7 +30,7 @@ describe('импорт и экспорт в интерфейсе', () => {
     expect(screen.getByRole('button', { name: 'Выбрать JSON-файл' })).toBeEnabled();
     await user.click(download);
     expect(create).not.toHaveBeenCalled();
-    await user.upload(screen.getByLabelText('JSON-файл с кэшбеком'), file());
+    await user.upload(screen.getByLabelText('JSON‑файл с кэшбеком'), file());
     await screen.findByText('Предложений в файле: 2');
     expect(download).toBeDisabled();
     await user.click(screen.getByRole('button', { name: 'Импортировать' }));
@@ -40,7 +40,7 @@ describe('импорт и экспорт в интерфейсе', () => {
   it('показывает файл до подтверждения, объединяет и сохраняет после перезагрузки', async () => {
     saveOffers([existing]);
     const { user, unmount } = await open();
-    await user.upload(screen.getByLabelText('JSON-файл с кэшбеком'), file());
+    await user.upload(screen.getByLabelText('JSON‑файл с кэшбеком'), file());
     expect(await screen.findByText('Предложений в файле: 2')).toBeInTheDocument();
     expect(loadOffers()).toEqual([existing]);
     expect(screen.getByRole('list', { name: 'Предложения из файла' })).toHaveTextContent('Т-Банк');
@@ -54,9 +54,9 @@ describe('импорт и экспорт в интерфейсе', () => {
   it('отмена не меняет данные, повторный выбор не импортирует предыдущий файл', async () => {
     saveOffers([existing]);
     const { user } = await open();
-    await user.upload(screen.getByLabelText('JSON-файл с кэшбеком'), file());
+    await user.upload(screen.getByLabelText('JSON‑файл с кэшбеком'), file());
     await screen.findByText('Предложений в файле: 2');
-    await user.upload(screen.getByLabelText('JSON-файл с кэшбеком'), file('{broken'));
+    await user.upload(screen.getByLabelText('JSON‑файл с кэшбеком'), file('{broken'));
     expect(await screen.findByRole('alert')).toHaveTextContent('Не удалось прочитать JSON');
     expect(screen.queryByRole('button', { name: 'Импортировать' })).not.toBeInTheDocument();
     await user.click(screen.getByRole('button', { name: 'Отмена' }));
@@ -67,10 +67,10 @@ describe('импорт и экспорт в интерфейсе', () => {
     const { user } = await open();
     const big = file();
     Object.defineProperty(big, 'size', { value: MAX_BACKUP_BYTES + 1 });
-    await user.upload(screen.getByLabelText('JSON-файл с кэшбеком'), big);
+    await user.upload(screen.getByLabelText('JSON‑файл с кэшбеком'), big);
     expect(await screen.findByRole('alert')).toHaveTextContent('5 МБ');
     await user.upload(
-      screen.getByLabelText('JSON-файл с кэшбеком'),
+      screen.getByLabelText('JSON‑файл с кэшбеком'),
       file(serializeOffersBackup([])),
     );
     expect(await screen.findByText('Предложений в файле: 0')).toBeInTheDocument();
@@ -80,7 +80,7 @@ describe('импорт и экспорт в интерфейсе', () => {
   it('оставляет предпросмотр и прежние данные при отказе хранилища', async () => {
     saveOffers([existing]);
     const { user } = await open();
-    await user.upload(screen.getByLabelText('JSON-файл с кэшбеком'), file());
+    await user.upload(screen.getByLabelText('JSON‑файл с кэшбеком'), file());
     await screen.findByText('Предложений в файле: 2');
     vi.spyOn(Storage.prototype, 'setItem').mockImplementation(() => {
       throw new Error('full');
@@ -93,7 +93,7 @@ describe('импорт и экспорт в интерфейсе', () => {
   it('не затирает повреждённое хранилище импортом', async () => {
     localStorage.setItem(STORAGE_KEY, 'broken');
     const { user } = await open();
-    await user.upload(screen.getByLabelText('JSON-файл с кэшбеком'), file());
+    await user.upload(screen.getByLabelText('JSON‑файл с кэшбеком'), file());
     await screen.findByText('Предложений в файле: 2');
     await user.click(screen.getByRole('button', { name: 'Импортировать' }));
     expect(screen.getByRole('dialog')).toHaveTextContent('Не удалось сохранить импорт');

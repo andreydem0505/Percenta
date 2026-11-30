@@ -1,0 +1,66 @@
+@font-face {
+  font-family: 'Onest';
+  src: url('/fonts/onest-variable.ttf') format('truetype');
+  font-weight: 100 900;
+  font-display: swap;
+}
+:root {
+  font-family: 'Onest', Arial, sans-serif;
+  color: #272b30;
+  background: #f2f3f4;
+  line-height: 1.7;
+  overflow-wrap: anywhere;
+}
+* {
+  box-sizing: border-box;
+}
+body {
+  margin: 0;
+}
+main {
+  max-width: 820px;
+  margin: 32px auto;
+  padding: 0 20px 32px;
+}
+h1 {
+  font-size: clamp(26px, 5vw, 38px);
+  font-weight: 600;
+  line-height: 1.2;
+}
+h2 {
+  font-size: 22px;
+  line-height: 1.35;
+  margin-top: 32px;
+}
+a {
+  color: #3c4857;
+  text-underline-offset: 3px;
+}
+nav,
+footer {
+  font-size: 14px;
+}
+.button {
+  display: inline-block;
+  padding: 12px 18px;
+  border-radius: 10px;
+  background: #3c4857;
+  color: white;
+  text-decoration: none;
+  transition: background-color 150ms ease;
+}
+.button:hover {
+  background: #2d3744;
+}
+.button:active {
+  background: #222b36;
+}
+footer {
+  margin-top: 32px;
+  border-top: 1px solid #dce0e4;
+  padding-top: 20px;
+}
+:focus-visible {
+  outline: 3px solid #3c4857;
+  outline-offset: 4px;
+}

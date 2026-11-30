@@ -2,7 +2,7 @@ import { describe, expect, it } from 'vitest';
 import { categoryIconKind, type CategoryIconKind } from './category-icons';
 
 const examples: [CategoryIconKind, string[]][] = [
-  ['all-purchases', ['Все покупки', 'Кэшбэк на всё', 'Базовый кешбек', 'All purchases']],
+  ['all-purchases', ['Все покупки', 'Кэшбек на всё', 'Базовый кэшбек', 'All purchases']],
   ['pets', ['Зоотовары', 'Корм для животных', 'Ветеринарные клиники', 'Pet shops']],
   ['pharmacy', ['Аптеки', 'Покупки в аптеках', 'Лекарства', 'Pharmacies']],
   ['medical', ['Медицинские услуги', 'Стоматология', 'Оптика', 'Анализы в клиниках']],

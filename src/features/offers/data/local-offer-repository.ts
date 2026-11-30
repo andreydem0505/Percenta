@@ -1,4 +1,4 @@
-import { validInput, type Offer, type StoredOffers, type OfferRepository } from '../model/offers';
+import { type Offer, type OfferRepository, type StoredOffers, validInput } from '../model/offers';
 
 export const STORAGE_KEY = 'cashback.offers.v1';
 export function loadOffers(storage: Pick<Storage, 'getItem'> = localStorage): Offer[] {
@@ -37,7 +37,7 @@ export function saveOffers(
     storage.setItem(STORAGE_KEY, JSON.stringify({ version: 1, offers } satisfies StoredOffers));
   } catch {
     throw new Error(
-      'Не удалось сохранить данные на устройстве. Проверьте, доступно ли хранилище браузера, и повторите.',
+      'Не удалось сохранить данные на устройстве. Проверьте, доступно ли хранилище браузера, и повторите.',
     );
   }
 }

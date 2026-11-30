@@ -1,6 +1,7 @@
 import { describe, expect, it } from 'vitest';
 import { readFileSync } from 'node:fs';
 import { applicationSchema, DEFAULT_SITE_URL, searchAssets, siteOrigin, siteSchema } from './site';
+import { guideHtml, GUIDE_PATH } from './guide';
 
 describe('публичный адрес и индексирование', () => {
   it('использует текущий адрес и позволяет заменить его собственным доменом', () => {
@@ -19,16 +20,45 @@ describe('публичный адрес и индексирование', () => 
   ])('отклоняет неверный адрес %s', (value) => {
     expect(() => siteOrigin(value)).toThrow();
   });
-  it('включает только публичную главную и согласованный адрес sitemap', () => {
+  it('включает публичную главную и инструкцию в sitemap без личных записей', () => {
     const assets = searchAssets('https://example.org');
     expect(assets['robots.txt']).toContain('Sitemap: https://example.org/sitemap.xml');
     const xml = new DOMParser().parseFromString(assets['sitemap.xml'], 'application/xml');
     expect(xml.querySelector('parsererror')).toBeNull();
     expect([...xml.querySelectorAll('loc')].map((node) => node.textContent)).toEqual([
       'https://example.org/',
+      `https://example.org${GUIDE_PATH}`,
     ]);
     expect(assets['sitemap.xml']).not.toContain('cashback.offers');
   });
+  it.each([DEFAULT_SITE_URL, 'https://example.org'])(
+    'инструкция доступна без JavaScript и использует согласованный домен %s',
+    (origin) => {
+      const html = guideHtml(origin);
+      const document = new DOMParser().parseFromString(html, 'text/html');
+      expect(document.querySelectorAll('h1')).toHaveLength(1);
+      expect(document.querySelector('link[rel="canonical"]')?.getAttribute('href')).toBe(
+        `${origin}${GUIDE_PATH}`,
+      );
+      expect(document.querySelector('meta[property="og:url"]')?.getAttribute('content')).toBe(
+        `${origin}${GUIDE_PATH}`,
+      );
+      expect(document.querySelector('script[src]')).toBeNull();
+      expect(html).not.toContain('{{');
+      expect(document.querySelector('main')?.textContent).toContain('вымышлены');
+      expect(document.querySelector('a.button[href="/"]')).not.toBeNull();
+      const schema = JSON.parse(
+        document.querySelector('script[type="application/ld+json"]')!.textContent!,
+      );
+      const breadcrumb = schema['@graph'].find(
+        (node: { '@type': string }) => node['@type'] === 'BreadcrumbList',
+      );
+      expect(breadcrumb.itemListElement.map((item: { item: string }) => item.item)).toEqual([
+        `${origin}/`,
+        `${origin}${GUIDE_PATH}`,
+      ]);
+    },
+  );
   it('разрешает обход ресурсов приложения и объединяет адреса с метками переходов', () => {
     const robots = searchAssets(DEFAULT_SITE_URL)['robots.txt'];
     const forbidden = robots
@@ -87,12 +117,13 @@ describe('публичный адрес и индексирование', () => 
     const information = document.querySelector('footer.site-info');
     expect(information).not.toBeNull();
     expect(root?.contains(information)).toBe(false);
-    expect(information?.textContent).toContain('приложение для учёта кэшбэка');
+    expect(information?.textContent).toContain('приложение для учёта кэшбека');
     expect(information?.querySelector('details > summary')?.textContent).toContain(
       'Как сравнивать',
     );
     expect(information?.querySelectorAll('h3')).toHaveLength(4);
-    expect(document.title).toContain('Категории кэшбэка банков');
+    expect(information?.querySelector(`a[href="${GUIDE_PATH}"]`)).not.toBeNull();
+    expect(document.title).toContain('Категории кэшбека банков');
   });
   it('не подменяет неизвестные страницы главной с успешным HTTP-ответом', () => {
     const { hosting } = JSON.parse(readFileSync('firebase.json', 'utf8'));

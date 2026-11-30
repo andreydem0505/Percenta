@@ -1,4 +1,5 @@
 import { Plus, Trash2, Upload } from 'lucide-react';
+
 export function OffersHeader({
   count,
   hasStorageError,

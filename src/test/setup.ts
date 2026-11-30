@@ -21,5 +21,11 @@ Object.defineProperty(HTMLDialogElement.prototype, 'close', {
     this.removeAttribute('open');
   },
 });
+if (!window.PointerEvent) {
+  Object.defineProperty(window, 'PointerEvent', {
+    configurable: true,
+    value: MouseEvent,
+  });
+}
 if (!URL.createObjectURL) URL.createObjectURL = () => 'blob:test-image';
 if (!URL.revokeObjectURL) URL.revokeObjectURL = () => {};

@@ -18,7 +18,7 @@ describe('проверка загружаемых изображений', () =>
   it('отклоняет слишком большой файл', () => {
     const value = file('screen.png');
     Object.defineProperty(value, 'size', { value: MAX_FILE_SIZE + 1 });
-    expect(() => validateImage(value)).toThrow('25 МБ');
+    expect(() => validateImage(value)).toThrow('25 МБ');
   });
   it('определяет HEIC по расширению, MIME или содержимому', async () => {
     expect(await isHeic(file('screen.HEIC'))).toBe(true);

@@ -1,5 +1,5 @@
 import { useMemo, useState } from 'react';
-import { matchesOfferSearch, sortOffers, type Offer } from '../model/offers';
+import { matchesOfferSearch, type Offer, sortOffers } from '../model/offers';
 
 export function useOfferFilters(offers: readonly Offer[]) {
   const [search, setSearch] = useState('');

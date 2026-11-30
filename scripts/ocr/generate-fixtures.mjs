@@ -47,10 +47,10 @@ await sharp(svg('')).png().toFile(path.join(directory, 'empty.png'));
 // The user's original screenshot is deliberately not included in the repository.
 const illustrated = [
   text(70, 190, 'Предложения в октябре', 70, '#eeeeee'),
-  text(70, 320, 'Кешбэк по категориям', 56, '#eeeeee'),
-  text(70, 680, 'Кешбэк при оплате онлайн', 56, '#eeeeee'),
+  text(70, 320, 'Кэшбек по категориям', 56, '#eeeeee'),
+  text(70, 680, 'Кэшбек при оплате онлайн', 56, '#eeeeee'),
   text(70, 750, 'и на кассе', 56, '#eeeeee'),
-  text(70, 1780, 'Кешбэк в Яндекс Такси', 56, '#eeeeee'),
+  text(70, 1780, 'Кэшбек в Яндекс Такси', 56, '#eeeeee'),
   ...[
     [470, 'Яндекс Лавка', '3'],
     [950, 'Аптеки', '5'],

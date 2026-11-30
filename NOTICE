@@ -68,8 +68,3 @@ MIT/Apache/LGPL на них не распространяются.
 сохраняет текущие изображения и не скачивает новые. Исключительные права, условия
 использования банковских знаков, бренд «Percenta» и фактическая обработка данных
 хостингом требуют отдельной оценки владельца проекта. Сводка ограничений: AGENTS.md.
-
-Firebase JavaScript SDK (@firebase/app, @firebase/analytics and supporting modules)
-Copyright Google LLC. Licensed under Apache-2.0.
-The upstream repository-level LICENSE, including bundled third-party notices, is preserved in vendor/licenses/firebase-Apache-2.0.txt and the distributed legal notices.
-Source: https://github.com/firebase/firebase-js-sdk/tree/firebase%4012.19.0

@@ -47,7 +47,7 @@ export function validInput(input: OfferInput): boolean {
 export function upsertOffers(existing: Offer[], inputs: OfferInput[], editingId?: string): Offer[] {
   const result = existing.filter((offer) => offer.id !== editingId);
   for (const input of inputs) {
-    if (!validInput(input)) throw new Error('Укажите категорию, банк и процент от 0 до 100.');
+    if (!validInput(input)) throw new Error('Укажите категорию, банк и процент от 0 до 100.');
     const value = { ...input, category: clean(input.category), bank: clean(input.bank) };
     const index = result.findIndex(
       (offer) =>

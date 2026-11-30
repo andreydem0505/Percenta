@@ -1,5 +1,5 @@
 import { useEffect, useState } from 'react';
-import { browserAnalytics, type AnalyticsController } from '../services/firebase-analytics';
+import { type AnalyticsController, browserAnalytics } from '../services/yandex-metrika';
 
 export const ANALYTICS_NOTICE_KEY = 'percenta.analytics-notice.v1';
 function readDismissed() {
@@ -34,5 +34,8 @@ export function useAnalyticsNotice(controller: AnalyticsController = browserAnal
     setDismissed(true);
   }
 
-  return { visible: controller.available && !dismissed, dismiss };
+  return {
+    visible: controller.available && !dismissed,
+    dismiss,
+  };
 }

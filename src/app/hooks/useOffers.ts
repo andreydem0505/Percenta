@@ -1,10 +1,10 @@
 import { useEffect, useState } from 'react';
 import { mergeImportedOffers } from '../../features/backup/model/backup';
 import {
-  upsertOffers,
   type Offer,
   type OfferInput,
   type OfferRepository,
+  upsertOffers,
 } from '../../features/offers/model/offers';
 
 export function useOffers(repository: OfferRepository, notify: (message: string) => void) {

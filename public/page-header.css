@@ -1,0 +1,41 @@
+.document-page main {
+  max-width: 820px;
+  margin: 32px auto;
+  padding: 0 20px 32px;
+}
+.page-header {
+  border-bottom: 1px solid #dce0e4;
+}
+.page-breadcrumbs {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 12px;
+  max-width: 820px;
+  margin: 0 auto;
+  padding: 18px 20px;
+  color: #5e6670;
+  font-size: 14px;
+  line-height: 1.5;
+}
+.page-brand {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  color: #272b30;
+  font-size: 20px;
+  font-weight: 600;
+  text-decoration: none;
+}
+.page-brand:hover {
+  color: #5e6670;
+}
+.page-brand img {
+  display: block;
+  width: 30px;
+  height: 30px;
+}
+.page-brand:focus-visible {
+  outline: 3px solid #3c4857;
+  outline-offset: 4px;
+}

@@ -23,8 +23,11 @@ describe('основные пользовательские сценарии', (
     expect(screen.getByRole('heading', { name: 'Кафе' })).toBeInTheDocument();
   });
   it('закрывает уведомление cookie и показывает справку без настроек аналитики', async () => {
-    localStorage.setItem('percenta.analytics-consent.v1', 'denied');
-    const controller = { available: true, setEnabled: vi.fn(async () => {}) };
+    const controller = {
+      available: true,
+      setEnabled: vi.fn(async () => {}),
+      reachGoal: vi.fn(),
+    };
     const user = userEvent.setup();
     render(<App analyticsController={controller} />);
     await user.click(screen.getByRole('button', { name: 'Понятно' }));

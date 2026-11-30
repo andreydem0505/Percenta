@@ -1,6 +1,6 @@
 import { createWorker, OEM, PSM } from 'tesseract.js';
 import { imageForOcr } from './images';
-import { parseOcr, type OcrLine, type OcrDraft } from '../model/parse-ocr';
+import { type OcrDraft, type OcrLine, parseOcr } from '../model/parse-ocr';
 
 export async function recognizeCategories(
   blob: Blob,
